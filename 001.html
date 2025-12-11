@@ -1,0 +1,42 @@
+<body>
+     <div style="text-align: center;">
+        <img id="picture" src="1.gif" alt="Image" />
+        <br><br>
+        <button id="prevBtn">&lt;-- Prev</button>
+        <button id="nextBtn">Next --&gt;</button>
+    </div>
+    
+    <script type="text/javascript">
+        let locations =["1.gif","2.gif","3.gif","4.gif","5.gif"]
+        let currentImage = 0;
+        const img = document.getElementById("picture")
+        const nextBtn = document.getElementById("nextBtn")
+        const prevBtn = document.getElementById("prevBtn")
+        nextBtn.addEventListener('click', () =>{
+            currentImage++;
+            if(currentImage >= locations.length)
+            {
+                currentImage = 0   
+            }
+            img.src = locations[currentImage]
+        prevBtn.addEventListener('click', () => {
+            currentImage--;
+            if(currentImage < 0)
+            {
+                currentImage = locations.length - 1;
+            }
+            img.src = locations[currentImage];
+        })
+        })
+    </script>
+</body>
+<!--
+ 1. Реализовать подписку на событие click, через addEventListener в JS коде.
+ 2. Работа над интерфейсом:
+    1) Изображение - по центру 
+    2) добавить кнопку "Назад"(<-- Prev)
+    3) Реализовать переход к предыд. картинке 
+
+
+
+-->
